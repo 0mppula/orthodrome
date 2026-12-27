@@ -65,7 +65,7 @@ OurAirports CSV → `scripts/update-airports.ts` → `src/data/airports.json`, w
 
 ## Deployment
 
-Vercel project `orthodrome`, connected to GitHub. A push to `main` deploys to production. Other branches get previews. Never commit `.env*` or `.vercel/`.
+Vercel project `orthodrome`, connected to GitHub, live at https://orthodrome-blush.vercel.app. `vercel.json` sets the Vite preset; without it Vercel serves `public/` instead of the build. A push to `main` deploys to production. Other branches get previews. Never commit `.env*` or `.vercel/`.
 
 ## Verifying changes
 

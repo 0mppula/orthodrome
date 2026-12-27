@@ -37,6 +37,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', resolvedTheme === 'dark')
+    // Colours the title bar of the installed app, and the browser's own bars on phones.
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', getComputedStyle(document.body).backgroundColor)
   }, [resolvedTheme])
 
   const setTheme = (next: Theme) => {

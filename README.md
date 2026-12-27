@@ -9,6 +9,7 @@ Enter two or more airport codes and see the great circle route between them on a
 - Initial bearing and a rough flight time for each leg
 - Shareable links, such as `?route=BKK-HEL` or `?route=LHR-SIN-SYD`
 - Light and dark mode
+- Installable as an app, and works offline after the first visit with a low-detail map
 
 Everything runs in the browser. There is no backend and there are no API keys.
 

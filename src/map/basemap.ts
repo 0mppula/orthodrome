@@ -11,8 +11,8 @@ export const STYLE_URLS: Record<ColorScheme, string> = {
 interface MapPalette {
   /** Fill or background colours by basemap layer id. */
   areas: Record<string, string>
-  /** Overrides the basemap's own label colours. */
-  places?: { text: string; halo: string }
+  /** Country and city names, kept quieter than the route's own labels. */
+  places: { text: string; halo: string }
   /** Same colour as --route in index.css. */
   route: string
   label: string
@@ -22,6 +22,7 @@ interface MapPalette {
 export const PALETTES: Record<ColorScheme, MapPalette> = {
   light: {
     areas: { background: '#f7f7f2', water: '#cddde6' },
+    places: { text: '#506575', halo: '#f7f7f2' },
     route: '#c4127a',
     label: '#152736',
     halo: '#ffffff',
@@ -44,7 +45,25 @@ export const PALETTES: Record<ColorScheme, MapPalette> = {
   },
 }
 
-/** Recolours the basemap so that land and sea are easy to tell apart at world scale. */
+/**
+ * The only basemap labels shown, by layer id in either style, with the zoom they appear from.
+ * All others are hidden, so that the route stands out.
+ */
+const LABEL_MIN_ZOOM: Record<string, number> = {
+  // Light style
+  label_country_1: 0,
+  label_country_2: 4,
+  label_country_3: 4,
+  label_city_capital: 5,
+  label_city: 6,
+  // Dark style
+  place_country_major: 0,
+  place_country_minor: 4,
+  place_city_large: 5,
+  place_city: 6,
+}
+
+/** Recolours the basemap so that land and sea are easy to tell apart, and thins out its labels. */
 export function applyPalette(map: MapLibreMap, scheme: ColorScheme) {
   const { areas, places } = PALETTES[scheme]
   for (const layer of map.getStyle().layers) {
@@ -54,14 +73,24 @@ export function applyPalette(map: MapLibreMap, scheme: ColorScheme) {
     } else if (area && layer.type === 'fill') {
       map.setPaintProperty(layer.id, 'fill-color', area)
     } else if (layer.type === 'symbol') {
-      if (places) {
-        map.setPaintProperty(layer.id, 'text-color', places.text)
-        map.setPaintProperty(layer.id, 'text-halo-color', places.halo)
+      const minZoom = LABEL_MIN_ZOOM[layer.id]
+      if (minZoom === undefined) {
+        map.setLayoutProperty(layer.id, 'visibility', 'none')
+        continue
       }
+      map.setLayerZoomRange(layer.id, minZoom, layer.maxzoom ?? 24)
+      // One name each. The basemap adds the local name on a second line.
+      map.setLayoutProperty(layer.id, 'text-field', [
+        'coalesce',
+        ['get', 'name_en'],
+        ['get', 'name:latin'],
+        ['get', 'name'],
+      ])
+      map.setLayoutProperty(layer.id, 'text-font', ['Noto Sans Regular'])
       // The dark style refers to an icon that its sprite doesn't contain.
-      if (JSON.stringify(layer.layout?.['icon-image'])?.includes('circle-11')) {
-        map.setLayoutProperty(layer.id, 'icon-image', undefined)
-      }
+      map.setLayoutProperty(layer.id, 'icon-image', undefined)
+      map.setPaintProperty(layer.id, 'text-color', places.text)
+      map.setPaintProperty(layer.id, 'text-halo-color', places.halo)
     }
   }
 }

@@ -4,7 +4,7 @@ import { type GeoJSONSource, Map as MapLibreMap, NavigationControl, setWorkerUrl
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
 import type { Airport } from '@/lib/airports'
-import { type ColorScheme, PALETTES, STYLE_URLS, applyPalette } from '@/map/basemap'
+import { type ColorScheme, PALETTES, STYLE_URLS, applyPalette, hideCapitalsNear } from '@/map/basemap'
 import { type PolarLayer, createPolarLayer } from '@/map/polar-layer'
 import { flatBounds, globeCamera, maxFitZoom, routeArcs, splitPolar } from '@/map/route-geometry'
 
@@ -200,6 +200,7 @@ export default function RouteMap({ airports, showArcs, view, scheme }: RouteMapP
     map.getSource<GeoJSONSource>(ARCS)?.setData(arcFeatures(isGlobe ? body : arcs))
     map.getSource<GeoJSONSource>(AIRPORTS)?.setData(airportFeatures(airports))
     polarRef.current?.setLines(isGlobe ? polar : [])
+    hideCapitalsNear(map, airports)
   }, [airports, showArcs, view, styleVersion])
 
   const hasStyle = styleVersion > 0

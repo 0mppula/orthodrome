@@ -50,7 +50,9 @@ OurAirports CSV → `scripts/update-airports.ts` → `src/data/airports.json`, w
 - Tiles end at 85.05° latitude. On the globe, `splitPolar` sends the parts of a route beyond 84° to `polar-layer.ts`. In the flat view the whole arc is GeoJSON and runs along the top or bottom edge.
 - Changing the style (light/dark) drops all custom sources and layers. `route-map.tsx` adds them again on `style.load` and increments `styleVersion`, which re-runs the projection and data effects.
 - The globe fit uses `globeCamera` and the flat fit uses `flatBounds`. Resizing refits only if the user hasn't moved the map.
-- `LABEL_MIN_ZOOM` in `basemap.ts` lists the only basemap labels shown. All other label layers are hidden to keep the map quiet.
+- `placeLayers` in `basemap.ts` defines the only place labels, the same in both styles: countries, capitals with a dot, and other cities from zoom 6. All the basemap's own labels are hidden to keep the map quiet.
+- The tiles have no capitals below zoom 2, 16 at zoom 2 and most from zoom 3. Offline, only zoom 0 and 1 are cached, so capitals can be missing.
+- `hideCapitalsNear` hides capitals within 80 km of a route airport below zoom 7, so that the city isn't named twice.
 - Keep the attribution visible (`compact: false`). It is required.
 - The MapLibre worker URL is set explicitly with a `?url` import. Keep it, or the map fails to load tiles in Vite.
 - In development the map instance is available as `window.__map`.

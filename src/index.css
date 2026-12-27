@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/b612/400.css";
+@import "@fontsource/b612/700.css";
+@import "@fontsource/b612-mono/700.css";
+
+/* Colours used by the map itself are in src/map/basemap.ts. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'B612', sans-serif;
+    --font-mono: 'B612 Mono', monospace;
+    --color-route: var(--route);
+    --color-space: var(--space);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #fcfdfd;
+    --foreground: #152736;
+    --card: #ffffff;
+    --card-foreground: #152736;
+    --popover: #ffffff;
+    --popover-foreground: #152736;
+    --primary: #152736;
+    --primary-foreground: #ffffff;
+    --secondary: #eaf0f3;
+    --secondary-foreground: #152736;
+    --muted: #eaf0f3;
+    --muted-foreground: #506575;
+    --accent: #e3ecf1;
+    --accent-foreground: #152736;
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: #d5dfe5;
+    --input: #b9c8d1;
+    --ring: #5b7f97;
+    --radius: 0.625rem;
+    --route: #c4127a;
+    --space: #e8eff3;
+}
+
+.dark {
+    --background: #0f1a26;
+    --foreground: #eaf0f5;
+    --card: #16232f;
+    --card-foreground: #eaf0f5;
+    --popover: #1a2a39;
+    --popover-foreground: #eaf0f5;
+    --primary: #eaf0f5;
+    --primary-foreground: #0f1a26;
+    --secondary: #223445;
+    --secondary-foreground: #eaf0f5;
+    --muted: #223445;
+    --muted-foreground: #9db1c1;
+    --accent: #2a3e51;
+    --accent-foreground: #ffffff;
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: #2a3b4b;
+    --input: #46596b;
+    --ring: #7ba0b9;
+    --route: #ff62b0;
+    --space: #070d14;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+/* MapLibre's own controls, matched to the app theme. Its stylesheet loads
+   after this one, so each selector is more specific than the original. */
+div.maplibregl-map {
+  font-family: var(--font-sans);
+}
+.maplibregl-map .maplibregl-ctrl-top-right .maplibregl-ctrl-group {
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.maplibregl-map .maplibregl-ctrl-group button + button {
+  border-top-color: var(--border);
+}
+.dark .maplibregl-map .maplibregl-ctrl-group .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--background) 80%, transparent);
+  color: var(--foreground);
+}
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
